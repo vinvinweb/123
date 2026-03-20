@@ -1,0 +1,21 @@
+{
+  "/api/country-analysis/route": "/api/country-analysis",
+  "/api/contact-discovery/route": "/api/contact-discovery",
+  "/api/decision-state/route": "/api/decision-state",
+  "/_not-found/page": "/_not-found",
+  "/api/distributor-scoring/route": "/api/distributor-scoring",
+  "/api/gpt-query/route": "/api/gpt-query",
+  "/api/external-evidence/route": "/api/external-evidence",
+  "/api/report-export/route": "/api/report-export",
+  "/api/saved-views/route": "/api/saved-views",
+  "/api/distributor-search/route": "/api/distributor-search",
+  "/distributors/[slug]/page": "/distributors/[slug]",
+  "/countries/page": "/countries",
+  "/distributors/page": "/distributors",
+  "/operator/page": "/operator",
+  "/page": "/",
+  "/reports/page": "/reports",
+  "/search/page": "/search",
+  "/workspace/page": "/workspace",
+  "/countries/[slug]/page": "/countries/[slug]"
+}

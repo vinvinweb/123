@@ -1,0 +1,195 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum EvidenceGrade {
+  A
+  B
+  C
+  D
+}
+
+enum ReportType {
+  COUNTRY
+  DISTRIBUTOR
+  OPERATOR
+}
+
+enum QueryMode {
+  GENERAL
+  CONTEXT
+  ACTION
+}
+
+enum DecisionEntityType {
+  COUNTRY
+  DISTRIBUTOR
+}
+
+enum DecisionStateType {
+  SHORTLIST
+  WATCH
+  EXCLUDE
+}
+
+model Country {
+  id                    String             @id @default(cuid())
+  slug                  String             @unique
+  name                  String
+  region                String
+  productFocus          String
+  marketObjective       String
+  priorityTier          String
+  recommendedEntryMode  String
+  leadMotion            String
+  channelOpenState      String
+  executiveSummary      String
+  overallScore          Int
+  replacementWindowFlag Boolean            @default(false)
+  publicWebRefreshedAt  DateTime?
+  lastRefreshDelta      Json?
+  createdAt             DateTime           @default(now())
+  updatedAt             DateTime           @updatedAt
+  distributors          Distributor[]
+  score                 CountryScore?
+  evidenceItems         EvidenceItem[]
+  reports               Report[]
+}
+
+model CountryScore {
+  id                           String   @id @default(cuid())
+  countryId                    String   @unique
+  clinicalDemand               Int
+  octEducationReadiness        Int
+  marketAccessibility          Int
+  paymentReimbursement         Int
+  competitiveIntensityWindow   Int
+  channelAvailability          Int
+  strategicFit                 Int
+  geopoliticalComplianceRisk   Int
+  summary                      String
+  country                      Country  @relation(fields: [countryId], references: [id], onDelete: Cascade)
+}
+
+model Distributor {
+  id                      String             @id @default(cuid())
+  slug                    String             @unique
+  countryId               String
+  name                    String
+  city                    String
+  coverage                String
+  relevanceSummary        String
+  portfolioSummary        String
+  serviceSummary          String
+  decisionStructure       String
+  confidence              Int
+  replacementWindowFlag   Boolean            @default(false)
+  knockout                Boolean            @default(false)
+  publicWebRefreshedAt    DateTime?
+  lastRefreshDelta        Json?
+  createdAt               DateTime           @default(now())
+  updatedAt               DateTime           @updatedAt
+  country                 Country            @relation(fields: [countryId], references: [id], onDelete: Cascade)
+  evidenceItems           EvidenceItem[]
+  contacts                Contact[]
+  score                   DistributorScore?
+  reports                 Report[]
+}
+
+model DistributorScore {
+  id                         String       @id @default(cuid())
+  distributorId              String       @unique
+  totalScore                 Int
+  channelFit                 Int
+  portfolioFit               Int
+  clinicalAccess             Int
+  commercialExecution        Int
+  regulatoryImportReadiness  Int
+  serviceApplicationSupport  Int
+  strategicAlignment         Int
+  decisionAccess             Int
+  tier                       String
+  suggestedAction            String
+  confidence                 Int
+  topStrengths               Json
+  topRisks                   Json
+  distributor                Distributor  @relation(fields: [distributorId], references: [id], onDelete: Cascade)
+}
+
+model EvidenceItem {
+  id            String        @id @default(cuid())
+  distributorId String?
+  countryId     String?
+  sourceName    String
+  sourceType    String
+  url           String
+  summary       String
+  sourceDate    DateTime?
+  grade         EvidenceGrade
+  confidence    Int
+  country       Country?      @relation(fields: [countryId], references: [id], onDelete: Cascade)
+  distributor   Distributor?  @relation(fields: [distributorId], references: [id], onDelete: Cascade)
+}
+
+model Contact {
+  id              String       @id @default(cuid())
+  distributorId   String
+  name            String
+  title           String
+  department      String
+  email           String?
+  linkedinUrl     String?
+  contactType     String
+  confidence      Int
+  distributor     Distributor  @relation(fields: [distributorId], references: [id], onDelete: Cascade)
+}
+
+model Report {
+  id             String      @id @default(cuid())
+  title          String
+  type           ReportType
+  countryId      String?
+  distributorId  String?
+  generatedAt    DateTime    @default(now())
+  payload        Json
+  country        Country?    @relation(fields: [countryId], references: [id], onDelete: SetNull)
+  distributor    Distributor? @relation(fields: [distributorId], references: [id], onDelete: SetNull)
+}
+
+model GPTQuery {
+  id            String     @id @default(cuid())
+  mode          QueryMode
+  prompt        String
+  context       Json?
+  answer        Json
+  confidence    Int
+  createdAt     DateTime   @default(now())
+}
+
+model DecisionState {
+  id          String             @id @default(cuid())
+  entityType  DecisionEntityType
+  entitySlug  String
+  state       DecisionStateType
+  note        String?
+  createdAt   DateTime           @default(now())
+  updatedAt   DateTime           @updatedAt
+
+  @@unique([entityType, entitySlug])
+}
+
+model SavedView {
+  id        String   @id @default(cuid())
+  title     String
+  note      String?
+  pageType  String
+  href      String
+  context   Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

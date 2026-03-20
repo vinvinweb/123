@@ -1,0 +1,21 @@
+{
+  "/api/country-analysis/route": "app/api/country-analysis/route.js",
+  "/api/contact-discovery/route": "app/api/contact-discovery/route.js",
+  "/api/decision-state/route": "app/api/decision-state/route.js",
+  "/_not-found/page": "app/_not-found/page.js",
+  "/api/distributor-scoring/route": "app/api/distributor-scoring/route.js",
+  "/api/gpt-query/route": "app/api/gpt-query/route.js",
+  "/api/external-evidence/route": "app/api/external-evidence/route.js",
+  "/api/report-export/route": "app/api/report-export/route.js",
+  "/api/saved-views/route": "app/api/saved-views/route.js",
+  "/api/distributor-search/route": "app/api/distributor-search/route.js",
+  "/distributors/[slug]/page": "app/distributors/[slug]/page.js",
+  "/countries/page": "app/countries/page.js",
+  "/distributors/page": "app/distributors/page.js",
+  "/operator/page": "app/operator/page.js",
+  "/page": "app/page.js",
+  "/reports/page": "app/reports/page.js",
+  "/search/page": "app/search/page.js",
+  "/workspace/page": "app/workspace/page.js",
+  "/countries/[slug]/page": "app/countries/[slug]/page.js"
+}
